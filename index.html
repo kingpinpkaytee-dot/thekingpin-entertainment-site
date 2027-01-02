@@ -77,17 +77,31 @@
 @media(max-width:700px){.kingpin-link-safety .safety-grid{grid-template-columns:1fr}.team-outbound-link{width:auto;max-width:100%}}
 @media(prefers-reduced-motion:reduce){.team-outbound-link{transition:none}.team-outbound-link:hover{transform:none}}
 </style>
-<style id="diggerman-network-branding-v1">
+<style id="diggerman-network-branding-v2">
+/* Keep a solid root fallback and paint the brand image on a fixed layer
+   behind page content. This avoids relying on html's canvas background. */
 html{
   min-height:100%;
   background-color:#101827 !important;
-  background-image:linear-gradient(118deg,rgba(4,10,22,.42),rgba(7,13,27,.30)),url("https://res.cloudinary.com/dgeipeicd/image/upload/f_auto,q_auto,c_limit,w_1400/v1794930968/the-kingpin-entertainment/seo/the-kingpin-entertainment-logo.png") !important;
-  background-size:cover !important;
-  background-position:center center !important;
-  background-repeat:no-repeat !important;
-  background-attachment:fixed !important;
 }
-body{background:transparent !important;background-color:transparent !important;}
+body{
+  background:transparent !important;
+  background-color:transparent !important;
+  position:relative;
+  isolation:isolate;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:#101827;
+  background-image:linear-gradient(118deg,rgba(4,10,22,.34),rgba(7,13,27,.22)),url("https://res.cloudinary.com/dgeipeicd/image/upload/f_jpg,q_auto,c_limit,w_1400/v1794930968/the-kingpin-entertainment/seo/the-kingpin-entertainment-logo.png");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
 .dg-google-status-wrap{position:relative;z-index:20;display:flex;justify-content:flex-end;box-sizing:border-box;width:min(100%,1440px);margin:0 auto;padding:8px clamp(12px,2vw,28px) 0;pointer-events:none;}
 .dg-google-status{display:inline-flex;align-items:center;gap:9px;max-width:min(100%,430px);padding:8px 13px;border:1px solid rgba(224,184,83,.7);border-radius:999px;background:rgba(5,13,27,.91);box-shadow:0 6px 20px rgba(0,0,0,.24);color:#fff;font:600 12px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;backdrop-filter:blur(10px);}
 .dg-google-status__g{display:inline-block;flex:0 0 auto;font:900 23px/1 Arial,sans-serif;letter-spacing:-2px;background:conic-gradient(from -45deg,#4285F4 0 25%,#34A853 25% 48%,#FBBC05 48% 70%,#EA4335 70% 88%,#4285F4 88%);-webkit-background-clip:text;background-clip:text;color:transparent;}
@@ -95,7 +109,6 @@ body{background:transparent !important;background-color:transparent !important;}
 .dg-google-status__copy strong{font-size:11px;letter-spacing:.02em;}
 .dg-google-status__copy small{font-size:10px;font-weight:500;color:#e9d7a0;}
 @media(max-width:600px){.dg-google-status-wrap{justify-content:center;padding-top:7px}.dg-google-status{padding:7px 10px}.dg-google-status__copy small{font-size:9px}}
-@media(prefers-reduced-motion:reduce){html{background-attachment:scroll !important}}
 </style>
 
 <style id="diggerman-discovery-icon-links-v1">
